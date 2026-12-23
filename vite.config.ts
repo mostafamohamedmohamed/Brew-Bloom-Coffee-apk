@@ -6,7 +6,7 @@ export default defineConfig(({ mode }) => {
     const env = loadEnv(mode, '.', '');
     const geminiApiKey = env.GEMINI_API_KEY || process.env.GEMINI_API_KEY || '';
     return {
-      base: '/',
+      base: './',
       server: {
         port: 3000,
         host: '0.0.0.0',

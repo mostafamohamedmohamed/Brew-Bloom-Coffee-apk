@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Cairo Coffee</string>
+    <string name="title_activity_main">Cairo Coffee</string>
+    <string name="package_name">com.mostafamohamedmohamed.brewbloomcoffee</string>
+    <string name="custom_url_scheme">com.mostafamohamedmohamed.brewbloomcoffee</string>
+</resources>

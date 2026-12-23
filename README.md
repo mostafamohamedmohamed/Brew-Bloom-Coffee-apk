@@ -1,20 +1,42 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Cairo Coffee
 
-# Run and deploy your AI Studio app
+React and Vite coffee-ordering app, packaged for Android and iOS with Capacitor.
 
-This contains everything you need to run your app locally.
+## Run the web app
 
-View your app in AI Studio: https://ai.studio/apps/drive/1TbeD9PBvAeutsVE6dZcS4iSy_StkEcMu
+**Prerequisites:** Node.js 20 or newer.
 
-## Run Locally
+1. Install dependencies with `npm ci`.
+2. Set `GEMINI_API_KEY` in `.env.local` if you want to use Gemini-powered features.
+3. Start the development server with `npm run dev`.
 
-**Prerequisites:**  Node.js
+## Build mobile apps
 
+The project uses Capacitor with `android/` checked in. Build the web app and sync it to the native project with:
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+```sh
+npm run build
+npm run cap:sync
+```
+
+Android builds require JDK 21 and the Android SDK. Open the project with `npm run cap:android`, or build a debug APK from the project root:
+
+```sh
+cd android
+./gradlew assembleDebug
+```
+
+The debug APK is written to `android/app/build/outputs/apk/debug/app-debug.apk`.
+
+iOS development requires macOS, Xcode, and CocoaPods. Add the iOS project with `npx cap add ios`, sync it with `npx cap sync ios`, then open it with `npm run cap:ios`. A signed device build or distributable IPA also requires Apple signing credentials.
+
+## Hosted build artifacts
+
+The `Build mobile apps` GitHub Actions workflow runs on pushes and can be started manually from the Actions tab. It uploads:
+
+- `android-debug-apk`: installable debug APK for Android testing.
+- `ios-simulator-app`: unsigned iOS Simulator app bundle, packaged as a ZIP. This is not an installable iPhone/iPad IPA.
+
+Download either artifact from the completed workflow run.
+
+The hosted artifacts do not contain a Gemini API key, so Gemini-powered features are disabled. The current client-side integration embeds any configured key in the app bundle; do not use a privileged production secret.
