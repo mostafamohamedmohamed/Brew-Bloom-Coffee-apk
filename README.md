@@ -4,7 +4,7 @@ React and Vite coffee-ordering app, packaged for Android and iOS with Capacitor.
 
 ## Run the web app
 
-**Prerequisites:** Node.js 20 or newer.
+**Prerequisites:** Node.js 24 or newer.
 
 1. Install dependencies with `npm ci`.
 2. Set `GEMINI_API_KEY` in `.env.local` if you want to use Gemini-powered features.
