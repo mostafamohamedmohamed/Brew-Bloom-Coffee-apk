@@ -71,6 +71,16 @@ jobs:
           npx cap add ios
           npx cap sync ios
 
+      - name: Package iOS Xcode source
+        run: ditto -c -k --sequesterRsrc --keepParent ios ios-xcode-source.zip
+
+      - name: Upload iOS Xcode source
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-xcode-source
+          path: ios-xcode-source.zip
+          if-no-files-found: error
+
       - name: Build iOS Simulator app
         run: >-
           xcodebuild

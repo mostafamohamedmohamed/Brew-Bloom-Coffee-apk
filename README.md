@@ -35,6 +35,7 @@ iOS development requires macOS, Xcode, and CocoaPods. Add the iOS project with `
 The `Build mobile apps` GitHub Actions workflow runs on pushes and can be started manually from the Actions tab. It uploads:
 
 - `android-debug-apk`: installable debug APK for Android testing.
+- `ios-xcode-source`: generated iOS Xcode project and Capacitor source, packaged as a ZIP.
 - `ios-simulator-app`: unsigned iOS Simulator app bundle, packaged as a ZIP. This is not an installable iPhone/iPad IPA.
 
 Download either artifact from the completed workflow run.
